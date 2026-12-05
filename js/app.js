@@ -29,16 +29,13 @@ const $ = (s, r = document) => r.querySelector(s);
 // ==================================================================
 // Etiquetas de botones y mensajes. Formato: clave: [español, inglés]
 const UI = {
-  home: ['Inicio', 'Home'], prev: ['← Anterior', '← Previous'], next: ['Siguiente →', 'Next →'],
+  home: ['Inicio', 'Home'], prev: ['Anterior', 'Previous'], next: ['Siguiente', 'Next'],
   src: ['Fuente', 'Source'], mod: ['Módulo', 'Module'], inter: ['Actividad interactiva', 'Interactive activity'],
   start: ['Comenzar', 'Start'], gen: ['Generar passphrase', 'Generate passphrase'], test: ['Prueba tu contraseña', 'Test your password'],
   lv: [['Muy débil', 'Débil', 'Regular', 'Fuerte', 'Muy fuerte'], ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong']],
-  ok: ['✅ ¡Correcto! ', '✅ Correct! '], no: ['❌ Casi. ', '❌ Not quite. '], reset: ['Reiniciar', 'Restart'],
+  ok: ['Respuesta correcta. ', 'Correct answer. '], no: ['Respuesta incorrecta. ', 'Incorrect answer. '], reset: ['Reiniciar', 'Restart'], instr: ['Indicaciones', 'Instructions'], lesson: ['Lección', 'Lesson'], view: ['Ver módulo', 'View module'],
   rep: ['Simular reporte de incidente', 'Simulate incident report'], done: ['completado', 'done'], cred: ['Créditos', 'Credits']
 };
-
-// Lema bajo el logo
-UI.tag = ['Protege tu vida digital', 'Protect your digital life'];
 
 // Instrucción breve que se muestra sobre cada actividad (según el tipo ui.k).
 // Una actividad puede traer su propia instrucción en ui.h (ver 3.1 y 5.2).
@@ -54,9 +51,9 @@ const HINT = {
 
 // Sección "Acerca de este recurso" (pantalla de inicio): [título, texto]
 const ABOUT = [
-  [['🎯 Propósito', '🎯 Purpose'], ['Ayudar a estudiantes universitarios a proteger su vida digital con información clara y actividades prácticas, para que aprendan haciendo y no solo leyendo.', 'Help university students protect their digital life with clear information and hands-on activities, so they learn by doing, not just reading.']],
-  [['🧭 Cómo usarlo', '🧭 How to use it'], ['Recorre los 5 módulos en orden o salta al que más te interese desde el menú. Cada pantalla trae una actividad con instrucciones y retroalimentación inmediata. Puedes cambiar de idioma en cualquier momento.', 'Go through the 5 modules in order or jump to the one you prefer from the menu. Each screen has an activity with instructions and instant feedback. You can switch language at any time.']],
-  [['📚 Sobre la información', '📚 About the information'], ['Los contenidos se basan en fuentes institucionales como CISA, NIST y la National Cybersecurity Alliance. Parte de los textos y las imágenes se hicieron con apoyo de IA y se declaran en la sección de Créditos.', 'The content is based on institutional sources such as CISA, NIST and the National Cybersecurity Alliance. Part of the texts and images were made with AI support and are declared in the Credits section.']]
+  [['Propósito', 'Purpose'], ['Ayudar a estudiantes universitarios a proteger su vida digital con información clara y actividades prácticas, para que aprendan haciendo y no solo leyendo.', 'Help university students protect their digital life with clear information and hands-on activities, so they learn by doing, not just reading.']],
+  [['Cómo usarlo', 'How to use it'], ['Recorre los 5 módulos en orden o salta al que más te interese desde el menú. Cada pantalla trae una actividad con instrucciones y retroalimentación inmediata. Puedes cambiar de idioma en cualquier momento.', 'Go through the 5 modules in order or jump to the one you prefer from the menu. Each screen has an activity with instructions and instant feedback. You can switch language at any time.']],
+  [['Sobre la información', 'About the information'], ['Los contenidos se basan en fuentes institucionales como CISA, NIST y la National Cybersecurity Alliance. Parte de los textos y las imágenes se hicieron con apoyo de IA y se declaran en la sección de Créditos.', 'The content is based on institutional sources such as CISA, NIST and the National Cybersecurity Alliance. Part of the texts and images were made with AI support and are declared in the Credits section.']]
 ];
 
 // Banco de palabras [español, inglés] usado por el generador de passphrase
@@ -74,7 +71,7 @@ const W = [['sol', 'río', 'luna', 'cafe', 'monte', 'nube', 'tigre', 'pino', 'ci
 //   ui.k indica el tipo: quiz | flip | gen | tabs | tree | check | slider
 const M = [
   // ---------- MÓDULO 1 ----------
-  { t: ['Fundamentos de la Ciberseguridad', 'Cybersecurity Fundamentals'], i: '🛡️', s: [
+  { t: ['Fundamentos de la Ciberseguridad', 'Cybersecurity Fundamentals'], s: [
     // 1.1 Qué es la ciberseguridad  ·  actividad: quiz (3 preguntas)
     { t: ['¿Qué es la ciberseguridad y por qué importa?', 'What is cybersecurity and why does it matter?'], img: 'escudo',
       p: ['La ciberseguridad protege sistemas, redes y datos frente a ataques digitales. Los universitarios son objetivo frecuente por el acceso a cuentas institucionales, datos personales y dispositivos, y el error humano participa en una gran parte de las brechas.',
@@ -94,7 +91,7 @@ const M = [
         [['Wi-Fi abierto', 'Open Wi-Fi'], ['Un atacante puede espiar tu tráfico.', 'An attacker may snoop on your traffic.']],
         [['Empleo falso', 'Fake job'], ['Piden dinero o datos personales a cambio de "trabajo".', 'They ask for money or personal data for "work".']]] } }] },
   // ---------- MÓDULO 2 ----------
-  { t: ['Contraseñas y Autenticación', 'Passwords & Authentication'], i: '🔑', s: [
+  { t: ['Contraseñas y Autenticación', 'Passwords & Authentication'], s: [
     // 2.1 Contraseñas fuertes  ·  actividad: generador + medidor de fortaleza
     { t: ['Cómo crear contraseñas fuertes', 'How to create strong passwords'], img: 'proteccion',
       p: ['Prioriza la longitud (el NIST recomienda mínimo 15 caracteres). Usa frases de paso, nunca reutilices contraseñas y apóyate en un gestor de contraseñas.',
@@ -109,7 +106,7 @@ const M = [
         ['App', ['Códigos temporales en tu móvil. Buen equilibrio entre seguridad y comodidad.', 'Time-based codes on your phone. Good balance of security and convenience.']],
         ['Hardware Key', ['La opción más resistente al phishing. Requiere llevar la llave.', 'The most phishing-resistant option. You need to carry the key.']]] } }] },
   // ---------- MÓDULO 3 ----------
-  { t: ['Phishing e Ingeniería Social', 'Phishing & Social Engineering'], i: '🎣', s: [
+  { t: ['Phishing e Ingeniería Social', 'Phishing & Social Engineering'], s: [
     // 3.1 Reconocer phishing  ·  actividad: simulador (phishing / legítimo)
     { t: ['Cómo reconocer el phishing', 'How to recognize phishing'], img: 'amenaza',
       p: ['Señales: urgencia artificial, errores de redacción, remitentes sospechosos, enlaces acortados y solicitudes de datos o pagos. Los atacantes ya usan IA para crear mensajes más creíbles.',
@@ -132,7 +129,7 @@ const M = [
         c: { r: ['Cambia tus contraseñas ya, activa MFA, avisa a TI y vigila tus cuentas.', 'Change your passwords now, enable MFA, tell IT and monitor your accounts.'] },
         d: { r: ['Cierra la página, ejecuta un análisis antivirus y reporta el incidente.', 'Close the page, run an antivirus scan and report the incident.'] } } } }] },
   // ---------- MÓDULO 4 ----------
-  { t: ['Hábitos Online y Protección de Dispositivos', 'Online Habits & Device Protection'], i: '📱', s: [
+  { t: ['Hábitos Online y Protección de Dispositivos', 'Online Habits & Device Protection'], s: [
     // 4.1 Wi-Fi público  ·  actividad: checklist con barra de progreso
     { t: ['Uso seguro de Wi-Fi público', 'Safe use of public Wi-Fi'], img: 'proteccion',
       p: ['Evita redes abiertas, usa una VPN, desactiva la conexión automática y no hagas transacciones bancarias en Wi-Fi público.',
@@ -145,9 +142,9 @@ const M = [
           'Keep your system and apps updated, use a short screen-lock timeout and review permissions and privacy settings.'],
       src: ['CISA – Update Software', 'https://www.cisa.gov/secure-our-world/update-software'],
       ui: { k: 'slider', l: [['Nunca', 'Never'], ['Una vez al año', 'Once a year'], ['Cada varios meses', 'Every few months'], ['Cada mes', 'Monthly'], ['Automático', 'Automatic']],
-        f: [['🚨 Muy riesgoso: las vulnerabilidades conocidas quedan abiertas.', '🚨 Very risky: known vulnerabilities stay open.'], ['⚠️ Riesgoso: pasas meses expuesto.', '⚠️ Risky: months of exposure.'], ['🙂 Mejorable: acorta el plazo.', '🙂 Improvable: shorten the gap.'], ['👍 Bien, pero automatizar es mejor.', '👍 Good, but automating is better.'], ['🏆 Excelente: parches al día sin esfuerzo.', '🏆 Excellent: patched without effort.']] } }] },
+        f: [['Muy riesgoso: las vulnerabilidades conocidas quedan abiertas.', 'Very risky: known vulnerabilities stay open.'], ['Riesgoso: pasas meses expuesto.', 'Risky: months of exposure.'], ['Mejorable: acorta el plazo.', 'Improvable: shorten the gap.'], ['Bien, pero automatizar es mejor.', 'Good, but automating is better.'], ['Excelente: parches al día sin esfuerzo.', 'Excellent: patched without effort.']] } }] },
   // ---------- MÓDULO 5 ----------
-  { t: ['Datos, Copias de Seguridad e Incidentes', 'Data, Backups & Incident Response'], i: '💾', s: [
+  { t: ['Datos, Copias de Seguridad e Incidentes', 'Data, Backups & Incident Response'], s: [
     // 5.1 Backups y ransomware (regla 3-2-1)  ·  actividad: constructor de plan (checklist)
     { t: ['Copias de seguridad y ransomware', 'Backups and ransomware'], img: 'amenaza',
       p: ['Sigue la regla 3-2-1: 3 copias, en 2 medios distintos, 1 fuera de tu casa. Idealmente incluye una copia offline o inmutable contra el ransomware.',
@@ -200,40 +197,82 @@ M.forEach((m, mi) => m.s.forEach((s, si) => S.push({ k: 'sub', mi, si, ...s })))
 S.push({ k: 'cred' });
 
 
+// Íconos de línea propios (SVG) usados en tarjetas y secciones. Uso: ico('shield')
+const ICON = {
+  shield: '<path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  device: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  database: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  cursor: '<path d="m5 3 14 7-6 2-2 6z"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 2 2-5z"/>',
+  book: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>'
+};
+const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const MOD_ICON = ['shield', 'key', 'mail', 'device', 'database'];                       // ícono de cada módulo
+const MOD_PIC = [   // [imagen, encuadre, color de fondo de la tarjeta]: cada módulo usa un color de la paleta
+  ['escudo', '50% 50%', 'linear-gradient(135deg,#0C4966,#1f7aa3)'],
+  ['proteccion', '30% 50%', 'linear-gradient(135deg,#E67016,#f4a15a)'],
+  ['amenaza', '50% 35%', 'linear-gradient(135deg,#083549,#0C4966)'],
+  ['escudo', '90% 60%', 'linear-gradient(135deg,#F4AF00,#f8cf63)'],
+  ['proteccion', '5% 60%', 'linear-gradient(135deg,#0C4966,#E67016)']
+];
+
 // Botones Anterior / Siguiente (se deshabilitan en los extremos)
-const nav = () => `<div class="nav"><button class="btn ghost" ${cur ? '' : 'disabled style="opacity:.4"'} data-go="${cur - 1}">${T(UI.prev)}</button>
-<button class="btn" ${cur < S.length - 1 ? '' : 'disabled style="opacity:.4"'} data-go="${cur + 1}">${T(UI.next)}</button></div>`;
+const nav = () => `<div class="nav"><button class="btn ghost" ${cur ? '' : 'disabled'} data-go="${cur - 1}">${T(UI.prev)}</button>
+<button class="btn" ${cur < S.length - 1 ? '' : 'disabled'} data-go="${cur + 1}">${T(UI.next)}</button></div>`;
 
-
-// Pantalla 1: bienvenida, objetivos y tarjetas clicables de los 5 módulos
+// Pantalla de inicio: portada, ventajas, módulos, "Acerca de" y franja final de invitación
 function home() {
-  return `<section class="card hero"><div><h1>${lang === 'es' ? 'CyberSafe Campus: Protege tu vida digital' : 'CyberSafe Campus: Protect your digital life'}</h1>
-<p>${lang === 'es' ? 'Bienvenido/a. Aprenderás a:' : 'Welcome. You will learn to:'}</p><ul>
-<li>${lang === 'es' ? 'Entender las amenazas que enfrentas como estudiante' : 'Understand the threats you face as a student'}</li>
-<li>${lang === 'es' ? 'Crear contraseñas y usar MFA correctamente' : 'Create passwords and use MFA correctly'}</li>
-<li>${lang === 'es' ? 'Reconocer phishing y responder a incidentes' : 'Recognize phishing and respond to incidents'}</li></ul>
-<button class="btn" data-go="1">${T(UI.start)}</button></div><img src="img/escudo.jpg" alt="Ciberseguridad"></section>
-<h2>${lang === 'es' ? 'Elige un módulo' : 'Choose a module'}</h2><div class="grid">${M.map((m, i) => `<button class="mod" data-mod="${i}"><span>${m.i}</span><b>${T(UI.mod)} ${i + 1}</b>${T(m.t)}</button>`).join('')}</div>${about()}`;
+  const es = lang === 'es';
+  const mini = [['5', es ? 'módulos' : 'modules'], ['10', es ? 'lecciones' : 'lessons'], ['2', es ? 'idiomas' : 'languages']];
+  const feats = [
+    ['doc', es ? 'Información verificada' : 'Verified information', es ? 'Contenidos basados en CISA, NIST y la National Cybersecurity Alliance.' : 'Content based on CISA, NIST and the National Cybersecurity Alliance.'],
+    ['cursor', es ? 'Aprende practicando' : 'Learn by doing', es ? 'Quizzes, simuladores y ejercicios con retroalimentación inmediata.' : 'Quizzes, simulators and exercises with instant feedback.'],
+    ['globe', es ? 'Español e inglés' : 'Spanish and English', es ? 'Cambia de idioma en cualquier momento, sin recargar la página.' : 'Switch language at any time, without reloading the page.'],
+    ['device', es ? 'En cualquier dispositivo' : 'On any device', es ? 'Diseño adaptable a computador, tableta y celular.' : 'Responsive design for desktop, tablet and phone.']];
+  const goals = es
+    ? ['Entender las amenazas que enfrentas como estudiante', 'Crear contraseñas y usar la autenticación multifactor', 'Reconocer el phishing y responder a incidentes']
+    : ['Understand the threats you face as a student', 'Create passwords and use multi-factor authentication', 'Recognize phishing and respond to incidents'];
+  return `<section class="hero"><div class="wrap"><div>
+<p class="eyebrow">${es ? 'Recurso educativo multimedia' : 'Multimedia educational resource'}</p>
+<h1>${es ? 'Protege tu vida <em>digital</em>' : 'Protect your <em>digital</em> life'}</h1>
+<p class="lead">${es ? 'Ciberseguridad para estudiantes universitarios: información de fuentes institucionales y actividades prácticas para cuidar tus cuentas, tus datos y tus dispositivos.' : 'Cybersecurity for university students: information from institutional sources and hands-on activities to protect your accounts, data and devices.'}</p>
+<div class="cta-row"><button class="btn cta" data-go="1">${T(UI.start)}</button><button class="btn ghost" data-scroll="modulos">${es ? 'Ver módulos' : 'View modules'}</button></div>
+<div class="mini">${mini.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div></div>
+<div class="shot"><img src="img/escudo.jpg" alt="${es ? 'Ilustración sobre ciberseguridad' : 'Cybersecurity illustration'}">
+<div class="float"><span class="ic y">${ico('shield')}</span><div><b>${es ? 'Aprende haciendo' : 'Learn by doing'}</b><small>${es ? 'Actividades en cada lección' : 'An activity in every lesson'}</small></div></div></div></div></section>
+<section class="band"><div class="wrap feats">${feats.map(([i, t, p]) => `<div class="feat"><span class="ic">${ico(i)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div></section>
+<section class="section" id="modulos"><div class="wrap"><p class="kicker">${es ? 'Ruta de aprendizaje' : 'Learning path'}</p><h2 class="title">${es ? 'Cinco módulos para proteger tu vida digital' : 'Five modules to protect your digital life'}</h2>
+<div class="grid">${M.map((m, i) => `<button class="mod" data-mod="${i}"><div class="pic" style="background:${MOD_PIC[i][2]}"><img src="img/${MOD_PIC[i][0]}.jpg" alt="" style="object-position:${MOD_PIC[i][1]}"><span class="num">0${i + 1}</span><span class="ic y">${ico(MOD_ICON[i])}</span></div><div class="bd"><b>${T(m.t)}</b><small>${T(UI.view)}</small></div></button>`).join('')}</div></div></section>
+${about()}
+<section class="cta-band"><div class="wrap"><div><h2>${es ? 'Al terminar podrás' : 'By the end you will be able to'}</h2><ul>${goals.map(g => `<li>${ico('check')}${g}</li>`).join('')}</ul></div>
+<button class="btn" data-go="1">${es ? 'Empezar por el Módulo 1' : 'Start with Module 1'}</button></div></section>`;
 }
 
 // Sección 'Acerca de este recurso' (propósito, uso y fuentes)
-const about = () => `<section class="card"><h2>${T(['Acerca de este recurso', 'About this resource'])}</h2><div class="about">${ABOUT.map(([t, p]) => `<div><h3>${T(t)}</h3><p>${T(p)}</p></div>`).join('')}</div></section>`;
-
+const about = () => `<section class="section alt"><div class="wrap"><p class="kicker">${T(['Información', 'Information'])}</p><h2 class="title">${T(['Acerca de este recurso', 'About this resource'])}</h2><div class="about">${ABOUT.map(([t, p], i) => `<div><span class="ic">${ico(['target', 'compass', 'book'][i])}</span><h3>${T(t)}</h3><p>${T(p)}</p></div>`).join('')}</div></div></section>`;
 
 // Última pantalla: referencias APA y créditos de imágenes
 function cred() {
-  return `<section class="card"><h2>${T(UI.cred)} & APA 7</h2><ul class="ref">${REFS.map(r => `<li>${r}</li>`).join('')}</ul>
-<h3>${lang === 'es' ? 'Imágenes' : 'Images'}</h3><ul class="ref">${IMGS.map(r => `<li>${r}</li>`).join('')}</ul>
-<p class="src">${lang === 'es' ? 'Nota: textos y imágenes generados o apoyados con IA (Claude, Anthropic) fueron revisados contra las fuentes citadas.' : 'Note: AI-assisted texts and images (Claude, Anthropic) were checked against the cited sources.'}</p></section>`;
+  const es = lang === 'es';
+  return `<section class="pagehead"><div class="wrap"><p class="crumb"><a href="#inicio">${T(UI.home)}</a> / ${T(UI.cred)}</p><h1>${T(UI.cred)} y referencias</h1><p class="modname">APA 7</p></div></section>
+<div class="wrap"><section class="panel"><h2 class="title" style="margin-top:0">${es ? 'Referencias' : 'References'}</h2><ul class="ref">${REFS.map(r => `<li>${r}</li>`).join('')}</ul>
+<h2 class="title">${es ? 'Imágenes' : 'Images'}</h2><ul class="ref">${IMGS.map(r => `<li>${r}</li>`).join('')}</ul>
+<p class="src">${es ? 'Nota: los textos y las imágenes generados o apoyados con IA (Claude, Anthropic) fueron revisados contra las fuentes citadas.' : 'Note: AI-assisted texts and images (Claude, Anthropic) were checked against the cited sources.'}</p></section>${nav()}</div>`;
 }
 
-
-// Pantalla de subsección: texto + imagen + fuente, y debajo la actividad interactiva
+// Pantalla de lección: cabecera con ruta y número de lección, texto + imagen + fuente, y la actividad interactiva
 function sub(s) {
-  const n = M[s.mi].s.length;
-  return `<section class="card"><p class="crumb">${T(UI.mod)} ${s.mi + 1} · ${s.mi + 1}.${s.si + 1} — ${T(M[s.mi].t)}</p><h2>${T(s.t)}</h2>
-<div class="row"><p>${T(s.p)}</p><img src="img/${s.img}.jpg" alt=""></div><p class="src">📚 ${T(UI.src)}: <a href="${s.src[1]}" target="_blank" rel="noopener">${s.src[0]}</a></p></section>
-<section class="card" id="ui"><h3>${T(UI.inter)}</h3><p class="hint">💡 ${T(s.ui.h || HINT[s.ui.k])}</p>${R[s.ui.k](s.ui)}</section>${nav()}`;
+  return `<section class="pagehead" data-n="${s.mi + 1}.${s.si + 1}"><div class="wrap"><p class="crumb"><a href="#inicio">${T(UI.home)}</a> / <a href="#m${s.mi + 1}-1">${T(UI.mod)} ${s.mi + 1}</a> / ${T(UI.lesson)} ${s.mi + 1}.${s.si + 1}</p>
+<h1>${T(s.t)}</h1><p class="modname">${T(UI.mod)} ${s.mi + 1} · ${T(M[s.mi].t)}</p></div></section>
+<div class="wrap"><article class="panel"><div class="row"><p>${T(s.p)}</p><div class="pic2"><img src="img/${s.img}.jpg" alt="${T(s.t)}"></div></div>
+<p class="src"><b>${T(UI.src)}:</b> <a href="${s.src[1]}" target="_blank" rel="noopener">${s.src[0]}</a></p></article>
+<section class="panel act" id="ui"><div class="act-head">${ico('cursor')}${T(UI.inter)}</div><div class="act-body"><p class="hint"><b>${T(UI.instr)}.</b> ${T(s.ui.h || HINT[s.ui.k])}</p>${R[s.ui.k](s.ui)}</div></section>${nav()}</div>`;
 }
 
 
@@ -273,7 +312,7 @@ const A = {
         div.querySelectorAll('.opt').forEach(x => x.disabled = true);
         b.classList.add(good ? 'ok' : 'bad');
         div.querySelectorAll('.opt')[q.a].classList.add('ok');
-        $('.fb', div).textContent = T(good ? UI.ok : UI.no) + T(q.e);
+        $('.fb', div).textContent = T(good ? UI.ok : UI.no) + T(q.e); $('.fb', div).className = 'fb ' + (good ? 'good' : 'bad');
       });
     });
     if (u.rep) $('#rep').onclick = () => { const p = $('#repo'); p.hidden = false; p.textContent = T(S[cur].rep); };
@@ -298,7 +337,7 @@ const A = {
   // Navega entre nodos del árbol hasta llegar a un resultado; permite reiniciar
   tree(u) {
     const go = id => { const n = u.n[id];
-      $('#tr').innerHTML = n.r ? `<div class="tc">✅ ${T(n.r)}</div><button class="btn" id="rs">${T(UI.reset)}</button>`
+      $('#tr').innerHTML = n.r ? `<div class="tc">${T(n.r)}</div><button class="btn" id="rs">${T(UI.reset)}</button>`
         : `<p><b>${T(n.q)}</b></p>${n.o.map(([l, nx]) => `<button class="opt" data-n="${nx}">${T(l)}</button>`).join('')}`;
       document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => go(b.dataset.n));
       if (n.r) $('#rs').onclick = () => go('s'); };
@@ -309,7 +348,7 @@ const A = {
     const bx = document.querySelectorAll('.chk input');
     bx.forEach(b => b.onchange = () => { const n = [...bx].filter(x => x.checked).length;
       $('#mt').style.width = n / bx.length * 100 + '%'; $('#mt').style.background = n === bx.length ? '#2e8b57' : '#e67016';
-      $('#ml').textContent = `${n}/${bx.length} ${T(UI.done)}${n === bx.length ? ' 🎉' : ''}`; });
+      $('#ml').textContent = `${n}/${bx.length} ${T(UI.done)}`; });
   },
   // Actualiza la etiqueta y el mensaje según el valor del slider
   slider(u) {
@@ -324,13 +363,13 @@ const A = {
 // ==================================================================
 /* Render general y eventos */
 
-// Menú de navegación: Inicio, Módulos 1-5 y Créditos (resalta la sección actual)
+// Menú de navegación: Inicio, Módulos 1-5 y Créditos (subraya la sección actual)
 function menu() {
   const s = S[cur];
-  const chip = (i, label, title, on) => `<button class="chip${on ? ' on' : ''}" data-go="${i}" title="${title}"${on ? ' aria-current="page"' : ''}>${label}</button>`;
-  return chip(0, '🏠 ' + T(UI.home), T(UI.home), cur === 0)
-    + M.map((m, n) => chip(S.findIndex(x => x.mi === n), `${m.i} ${T(UI.mod)} ${n + 1}`, T(m.t), s.mi === n)).join('')
-    + chip(S.length - 1, '📚 ' + T(UI.cred), T(UI.cred), s.k === 'cred');
+  const link = (i, label, title, on) => `<button class="link${on ? ' on' : ''}" data-go="${i}" title="${title}"${on ? ' aria-current="page"' : ''}>${label}</button>`;
+  return link(0, T(UI.home), T(UI.home), cur === 0)
+    + M.map((m, n) => link(S.findIndex(x => x.mi === n), `${T(UI.mod)} ${n + 1}`, T(m.t), s.mi === n)).join('')
+    + link(S.length - 1, T(UI.cred), T(UI.cred), s.k === 'cred');
 }
 
 // Dirección de cada pantalla (#inicio, #m1-1 ... #m5-2, #creditos) para poder compartir enlaces y usar el botón "atrás"
@@ -340,16 +379,19 @@ const idx = h => Math.max(0, S.findIndex((_, k) => slug(k) === h));
 // Dibuja la pantalla actual, activa su actividad y actualiza menú, pie, barra de progreso, idioma y botones
 function render() {
   const s = S[cur];
-  $('#app').innerHTML = s.k === 'home' ? home() : s.k === 'cred' ? cred() + nav() : sub(s);
+  $('#app').innerHTML = s.k === 'home' ? home() : s.k === 'cred' ? cred() : sub(s);
   if (s.k === 'sub') A[s.ui.k](s.ui);
   $('#menu').innerHTML = menu();
-  $('#foot').innerHTML = `<b>CyberSafe Campus</b> · ${lang === 'es' ? 'Recurso educativo multimedia' : 'Multimedia educational resource'} · UNAD<br><button class="flink" data-go="${S.length - 1}">${T(UI.cred)}</button>`;
+  $('#foot').innerHTML = `<div class="wrap fgrid"><div><b class="fbrand">CyberSafe Campus</b><p>${lang === 'es' ? 'Recurso educativo multimedia sobre ciberseguridad para estudiantes universitarios.' : 'Multimedia educational resource on cybersecurity for university students.'}</p></div>
+<div><h4>${T(['Módulos', 'Modules'])}</h4><ul>${M.map((m, n) => `<li><a href="#m${n + 1}-1">${T(m.t)}</a></li>`).join('')}</ul></div>
+<div><h4>${T(['Recursos', 'Resources'])}</h4><ul><li><a href="#inicio">${T(UI.home)}</a></li><li><a href="#creditos">${T(UI.cred)}</a></li></ul></div></div>
+<div class="fbar"><div class="wrap">${lang === 'es' ? 'Proyecto académico desarrollado para la UNAD' : 'Academic project developed for UNAD'}</div></div>`;
   $('#bar').style.width = cur / (S.length - 1) * 100 + '%';
-  $('#langBtn').textContent = lang === 'es' ? 'EN' : 'ES';
-  $('#tag').textContent = T(UI.tag);
+  $('#langBtn').textContent = lang === 'es' ? 'English' : 'Español';
   document.documentElement.lang = lang;
   document.title = (s.k === 'sub' ? T(s.t) + ' · ' : '') + 'CyberSafe Campus';
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+  document.querySelectorAll('[data-scroll]').forEach(b => b.onclick = () => document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: 'smooth' }));
   document.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => go(S.findIndex(x => x.mi === +b.dataset.mod)));
   const on = $('#menu .on'); if (on) $('#menu').scrollLeft = on.offsetLeft - 16;   // en celular, deja visible la sección activa en el menú
 }
